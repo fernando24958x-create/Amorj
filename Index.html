@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Princesa ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#000,#1a001a,#330033);
+  font-family:'Georgia', serif;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* estrelas */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:0.8;
+  animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+/* card */
+.card{
+  text-align:center;
+  padding:40px;
+  max-width:520px;
+  background:rgba(0,0,0,0.65);
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(255,0,150,0.5);
+  backdrop-filter:blur(12px);
+  animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-size:2.3em;
+  margin-bottom:20px;
+  color:#ff4da6;
+}
+
+#texto{
+  font-size:1.25em;
+  line-height:1.6em;
+  min-height:120px;
+}
+
+/* coração */
+.heart{
+  font-size:52px;
+  margin-top:20px;
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.25);}
+  100%{transform:scale(1);}
+}
+
+/* botão */
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4da6;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:#ff1a8c;
+  transform:scale(1.06);
+}
+</style>
+</head>
+
+<body>
+
+<!-- música instrumental (troque o src se quiser) -->
+<audio id="musica" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c6f6d9f3d.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+  <h1>Minha Princesa ❤️</h1>
+
+  <p id="texto"></p>
+
+  <div class="heart">❤️</div>
+
+  <button onclick="iniciar()">Clique aqui 💌</button>
+</div>
+
+<script>
+// ⭐ estrelas
+for(let i=0;i<90;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.animationDuration=(Math.random()*2+1)+"s";
+  document.body.appendChild(star);
+}
+
+// ✍️ texto ultra romântico
+const mensagem =
+"Tô morrendo de saudades de você… 😔❤️\n\n" +
+"Queria estar aí agora só pra me perder nesses seus olhos lindos e me encontrar nessa sua boca gostosa minha Deusa  ✨\n\n" +
+"Minha Preta… tô com saudade do seu cheiro seua abraço meu amor  seu toque desperta em mim coisas que eu nunca senti antes… ‍🔥\n\n" +
+"EU TE AMO MUITO MEU AMOR❤️\n" +
+"EU E VOCÊ PRA SEMPRE MEU AMOR ❤️";
+
+let i = 0;
+let digitando = false;
+
+function iniciar(){
+  if(digitando) return;
+  digitando = true;
+
+  document.getElementById("musica").play();
+  digitarTexto();
+}
+
+function digitarTexto(){
+  if(i < mensagem.length){
+    const textoEl = document.getElementById("texto");
+
+    if(mensagem.charAt(i) === "\n"){
+      textoEl.innerHTML += "<br>";
+    } else {
+      textoEl.innerHTML += mensagem.charAt(i);
+    }
+
+    i++;
+    setTimeout(digitarTexto, 38); // velocidade cinema
+  }
+}
+</script>
+
+</body>
+</html>
